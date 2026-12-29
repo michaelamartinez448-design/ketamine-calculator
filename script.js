@@ -11,7 +11,7 @@ function calculateDose() {
 
     const dose = (rate * 1000) / (weight * 60);
 
-    result.textContent = dose.toFixed(3) + " mcg/kg/min";
+    result.textContent = dose.toFixed(2) + " mcg/kg/min";
 }
 
 
@@ -38,7 +38,7 @@ function copyResult(resultId, button) {
         return;
     }
 
-    navigator.clipboard.writeText(result.textContent.trim());
+    navigator.clipboard.writeText(result.textContent.trim().split(/\s+/)[0]);
 
     button.textContent = "Copied!";
 
